@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عرض النتائج</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      background-color: #d3d3d3;
+      text-align: center;
+    }
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      box-shadow: 0 0 10px #aaa;
+    }
+.input-box {
+  border: 2px solid #003366;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+    .header {
+      background: #004080;
+      color: #fff;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: left;
+    }
+    .input-section {
+      margin: 20px 0;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 220px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 16px;
+      background: #808080;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #002f5e;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      color: #004080;
+    }
+    table, th, td {
+      border: 1px solid #004080;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #004080;
+      color: white;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+   نتائج اختبارات الفصل الثاني للسنة التحضيرية للكليات الطبية 2025/2024
+  </div>
+
+  <div class="input-section">
+    <div class="input-wrapper">
+      <input type="text" id="examNumber" placeholder="الرقم الامتحاني">
+      <button onclick="showResult()">إظهار النتيجة</button>
+    </div>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="footer">© 2025 - BY IT</div>
+</div>
+
+<script>
+  const students = {
+    "240311791": {
+      name: "ودود لؤي الشعبان الأم مجدولين",
+      university: "جامعة حمص",
+      results: [
+        { subject: "الإحصاء", grade: "85" },
+        { subject: "اللغة الإنجليزية 2", grade: "90" },
+        { subject: "الفيزيولوجيا", grade: "88" },
+        { subject: "التشريح العام", grade: "82" },
+        { subject: "الوراثة الطبية", grade: "87" }
+      ]
+},
+"240324086": {
+  name: "جينا مروان سكاف الأم هيلدا",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "70" },
+    { subject: "اللغة الإنجليزية 2", grade: "73" },
+    { subject: "الفيزيولوجيا", grade: "81" },
+    { subject: "التشريح العام", grade: "90" },
+    { subject: "الوراثة الطبية", grade: "90" }
+  ]
+},
+"240324090": {
+  name: "ساندرا نائل سلوم الأم رولا",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "89" },
+    { subject: "اللغة الإنجليزية 2", grade: "78" },
+    { subject: "الفيزيولوجيا", grade: "45" },
+    { subject: "التشريح العام", grade: "52" },
+    { subject: "الوراثة الطبية", grade: "86" }
+  ]
+},
+"24049300": {
+  name: "يوسف رامز مرعي الأم كارين",
+  university: "جامعة حماه",
+  results: [
+    { subject: "الإحصاء", grade: "81" },
+    { subject: "اللغة الإنجليزية 2", grade: "85" },
+    { subject: "الفيزيولوجيا", grade: "78" },
+    { subject: "التشريح العام", grade: "83" },
+    { subject: "الوراثة الطبية", grade: "80" }
+  ]
+},
+"240320912": {
+  name: "يولا لؤي العبدالله الأم دعاء",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "76" },
+    { subject: "اللغة الإنجليزية 2", grade: "82" },
+    { subject: "الفيزيولوجيا", grade: "74" },
+    { subject: "التشريح العام", grade: "79" },
+    { subject: "الوراثة الطبية", grade: "77" }
+  ]
+},
+"24048407": {
+  name: "يعرب سليمان كيسيني الأم نهى",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "88" },
+    { subject: "اللغة الإنجليزية 2", grade: "90" },
+    { subject: "الفيزيولوجيا", grade: "84" },
+    { subject: "التشريح العام", grade: "86" },
+    { subject: "الوراثة الطبية", grade: "89" }
+  ]
+},
+"240321595": {
+  name: "ريم حاتم العزو الأم هند",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "61" },
+    { subject: "اللغة الإنجليزية 2", grade: "82" },
+    { subject: "الفيزيولوجيا", grade: "65" },
+    { subject: "التشريح العام", grade: "35" },
+    { subject: "الوراثة الطبية", grade: "87" }
+  ]
+},
+"240320555": {
+  name: "ريم عبد الغفار القاسم الأم وفاء",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "73" },
+    { subject: "اللغة الإنجليزية 2", grade: "75" },
+    { subject: "الفيزيولوجيا", grade: "77" },
+    { subject: "التشريح العام", grade: "98" },
+    { subject: "الوراثة الطبية", grade: "65" }
+  ]
+},
+"240320262": {
+  name: "ريم عمار العلي الأم سهير",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "83" },
+    { subject: "اللغة الإنجليزية 2", grade: "37" },
+    { subject: "الفيزيولوجيا", grade: "38" },
+    { subject: "التشريح العام", grade: "80" },
+    { subject: "الوراثة الطبية", grade: "78" }
+  ]
+},
+"240322439": {
+  name: "ريم محمد عيد العلوش الأم هيام",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "62" },
+    { subject: "اللغة الإنجليزية 2", grade: "88" },
+    { subject: "الفيزيولوجيا", grade: "56" },
+    { subject: "التشريح العام", grade: "95" },
+    { subject: "الوراثة الطبية", grade: "84" }
+  ]
+},
+"240323205": {
+  name: "ريم ناجح موسى الأم رإى",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "61" },
+    { subject: "اللغة الإنجليزية 2", grade: "97" },
+    { subject: "الفيزيولوجيا", grade: "82" },
+    { subject: "التشريح العام", grade: "74" },
+    { subject: "الوراثة الطبية", grade: "88" }
+  ]
+},
+"240418167": {
+  name: "ريم نضال ليلا الأم سمار",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "74" },
+    { subject: "اللغة الإنجليزية 2", grade: "97" },
+    { subject: "الفيزيولوجيا", grade: "49" },
+    { subject: "التشريح العام", grade: "93" },
+    { subject: "الوراثة الطبية", grade: "63" }
+  ]
+},
+"240322289": {
+  name: "ريم نهاد منصور الأم ابتسام",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "86" },
+    { subject: "اللغة الإنجليزية 2", grade: "51" },
+    { subject: "الفيزيولوجيا", grade: "83" },
+    { subject: "التشريح العام", grade: "51" },
+    { subject: "الوراثة الطبية", grade: "90" }
+  ]
+},
+"240322890": {
+  name: "ريمي اميل خشوف الأم انطونه",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "43" },
+    { subject: "اللغة الإنجليزية 2", grade: "61" },
+    { subject: "الفيزيولوجيا", grade: "70" },
+    { subject: "التشريح العام", grade: "89" },
+    { subject: "الوراثة الطبية", grade: "94" }
+  ]
+},
+"240322891": {
+  name: "رينيتا فرج خشفه الأم منار",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "39" },
+    { subject: "اللغة الإنجليزية 2", grade: "80" },
+    { subject: "الفيزيولوجيا", grade: "75" },
+    { subject: "التشريح العام", grade: "56" },
+    { subject: "الوراثة الطبية", grade: "39" }
+  ]
+},
+"240312224": {
+  name: "زكريا محمد درويش الأم سلام",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "44" },
+    { subject: "اللغة الإنجليزية 2", grade: "70" },
+    { subject: "الفيزيولوجيا", grade: "75" },
+    { subject: "التشريح العام", grade: "89" },
+    { subject: "الوراثة الطبية", grade: "50" }
+  ]
+},
+"240322556": {
+  name: "زهراء حسان حسين الأم نرجس",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "58" },
+    { subject: "اللغة الإنجليزية 2", grade: "73" },
+    { subject: "الفيزيولوجيا", grade: "68" },
+    { subject: "التشريح العام", grade: "62" },
+    { subject: "الوراثة الطبية", grade: "34" }
+  ]
+},
+"240314159": {
+  name: "هود غياث قصراوي الأم نادين",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "66" },
+    { subject: "اللغة الإنجليزية 2", grade: "97" },
+    { subject: "الفيزيولوجيا", grade: "80" },
+    { subject: "التشريح العام", grade: "82" },
+    { subject: "الوراثة الطبية", grade: "85" }
+  ]
+},
+"240314160": {
+  name: "هود ماجد شحود الأم جميلة",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "77" },
+    { subject: "اللغة الإنجليزية 2", grade: "83" },
+    { subject: "الفيزيولوجيا", grade: "80" },
+    { subject: "التشريح العام", grade: "93" },
+    { subject: "الوراثة الطبية", grade: "83" }
+  ]
+},
+"240418238": {
+  name: "رغد رامز دالي الأم فداء",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "70" },
+    { subject: "اللغة الإنجليزية 2", grade: "62" },
+    { subject: "الفيزيولوجيا", grade: "74" },
+    { subject: "التشريح العام", grade: "80" },
+    { subject: "الوراثة الطبية", grade: "65" }
+  ]
+},
+"240319670": {
+  name: "رغد سعد الله العلي الأم سوسن",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "95" },
+    { subject: "اللغة الإنجليزية 2", grade: "38" },
+    { subject: "الفيزيولوجيا", grade: "53" },
+    { subject: "التشريح العام", grade: "94" },
+    { subject: "الوراثة الطبية", grade: "81" }
+  ]
+},
+"240325274": {
+  name: "رغد عدنان محمد الأم سمر",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "43" },
+    { subject: "اللغة الإنجليزية 2", grade: "79" },
+    { subject: "الفيزيولوجيا", grade: "74" },
+    { subject: "التشريح العام", grade: "46" },
+    { subject: "الوراثة الطبية", grade: "50" }
+  ]
+},
+"240320165": {
+  name: "رغد علي نعمان الأم سعاد",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "46" },
+    { subject: "اللغة الإنجليزية 2", grade: "56" },
+    { subject: "الفيزيولوجيا", grade: "57" },
+    { subject: "التشريح العام", grade: "85" },
+    { subject: "الوراثة الطبية", grade: "94" }
+  ]
+},
+"240320255": {
+  name: "رغد فداء ابو غليون الأم نجاح",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "55" },
+    { subject: "اللغة الإنجليزية 2", grade: "66" },
+    { subject: "الفيزيولوجيا", grade: "85" },
+    { subject: "التشريح العام", grade: "55" },
+    { subject: "الوراثة الطبية", grade: "56" }
+  ]
+},
+"240320166": {
+  name: "رغد محمد سالم الأم هدى",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "75" },
+    { subject: "اللغة الإنجليزية 2", grade: "46" },
+    { subject: "الفيزيولوجيا", grade: "77" },
+    { subject: "التشريح العام", grade: "32" },
+    { subject: "الوراثة الطبية", grade: "95" }
+  ]
+},
+"240318641": {
+  name: "رغد ياسر السالم الأم منال",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "62" },
+    { subject: "اللغة الإنجليزية 2", grade: "84" },
+    { subject: "الفيزيولوجيا", grade: "65" },
+    { subject: "التشريح العام", grade: "63" },
+    { subject: "الوراثة الطبية", grade: "84" }
+  ]
+},
+"240315329": {
+  name: "رغيد ربيع عساف الأم رولا",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "86" },
+    { subject: "اللغة الإنجليزية 2", grade: "37" },
+    { subject: "الفيزيولوجيا", grade: "72" },
+    { subject: "التشريح العام", grade: "46" },
+    { subject: "الوراثة الطبية", grade: "35" }
+  ]
+},
+"240315997": {
+  name: "رغيد محسن سليمان الأم ريم",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "73" },
+    { subject: "اللغة الإنجليزية 2", grade: "80" },
+    { subject: "الفيزيولوجيا", grade: "89" },
+    { subject: "التشريح العام", grade: "58" },
+    { subject: "الوراثة الطبية", grade: "98" }
+  ]
+},
+"244322853": {
+  name: "رفاه محمد المصري الأم غنا",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "91" },
+    { subject: "اللغة الإنجليزية 2", grade: "72" },
+    { subject: "الفيزيولوجيا", grade: "84" },
+    { subject: "التشريح العام", grade: "37" },
+    { subject: "الوراثة الطبية", grade: "84" }
+  ]
+},
+"240418429": {
+  name: "رفيف جمال عبدالله الأم عليا",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "84" },
+    { subject: "اللغة الإنجليزية 2", grade: "87" },
+    { subject: "الفيزيولوجيا", grade: "91" },
+    { subject: "التشريح العام", grade: "98" },
+    { subject: "الوراثة الطبية", grade: "93" }
+  ]
+},
+"240318976": {
+  name: "هيا أسامة الديب الأم ايمان",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "83" },
+    { subject: "اللغة الإنجليزية 2", grade: "49" },
+    { subject: "الفيزيولوجيا", grade: "71" },
+    { subject: "التشريح العام", grade: "96" },
+    { subject: "الوراثة الطبية", grade: "39" }
+  ]
+},
+"240320411": {
+  name: "هيا حسان الخليل الأم نها",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "70" },
+    { subject: "اللغة الإنجليزية 2", grade: "40" },
+    { subject: "الفيزيولوجيا", grade: "53" },
+    { subject: "التشريح العام", grade: "35" },
+    { subject: "الوراثة الطبية", grade: "33" }
+  ]
+},
+"240319265": {
+  name: "هيا خالد الفحل الأم مها",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "56" },
+    { subject: "اللغة الإنجليزية 2", grade: "44" },
+    { subject: "الفيزيولوجيا", grade: "92" },
+    { subject: "التشريح العام", grade: "49" },
+    { subject: "الوراثة الطبية", grade: "55" }
+  ]
+},
+"240320133": {
+  name: "هيا غسان هرموش الأم لميس",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "42" },
+    { subject: "اللغة الإنجليزية 2", grade: "49" },
+    { subject: "الفيزيولوجيا", grade: "76" },
+    { subject: "التشريح العام", grade: "52" },
+    { subject: "الوراثة الطبية", grade: "85" }
+  ]
+},
+"240318607": {
+  name: "هيا فايز شمسي الأم روعه",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "71" },
+    { subject: "اللغة الإنجليزية 2", grade: "49" },
+    { subject: "الفيزيولوجيا", grade: "70" },
+    { subject: "التشريح العام", grade: "82" },
+    { subject: "الوراثة الطبية", grade: "67" }
+  ]
+},
+"240325051": {
+  name: "هيا هيثم الونوس الأم سعاد",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "48" },
+    { subject: "اللغة الإنجليزية 2", grade: "41" },
+    { subject: "الفيزيولوجيا", grade: "82" },
+    { subject: "التشريح العام", grade: "58" },
+    { subject: "الوراثة الطبية", grade: "81" }
+  ]
+},
+"240325020": {
+  name: "هيا ياسر بلال الأم ابتسام",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "54" },
+    { subject: "اللغة الإنجليزية 2", grade: "58" },
+    { subject: "الفيزيولوجيا", grade: "49" },
+    { subject: "التشريح العام", grade: "61" },
+    { subject: "الوراثة الطبية", grade: "40" }
+  ]
+},
+"240322948": {
+  name: "هيام ابراهيم العلي الأم بسيمه",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "67" },
+    { subject: "اللغة الإنجليزية 2", grade: "32" },
+    { subject: "الفيزيولوجيا", grade: "67" },
+    { subject: "التشريح العام", grade: "66" },
+    { subject: "الوراثة الطبية", grade: "83" }
+  ]
+},
+"240325249": {
+  name: "هيلين احمد دردر الأم ميساء",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "48" },
+    { subject: "اللغة الإنجليزية 2", grade: "74" },
+    { subject: "الفيزيولوجيا", grade: "85" },
+    { subject: "التشريح العام", grade: "62" },
+    { subject: "الوراثة الطبية", grade: "84" }
+  ]
+},
+"240418427": {
+  name: "زينب أحمد سرحان الأم ليلى",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "70" },
+    { subject: "اللغة الإنجليزية 2", grade: "80" },
+    { subject: "الفيزيولوجيا", grade: "86" },
+    { subject: "التشريح العام", grade: "98" },
+    { subject: "الوراثة الطبية", grade: "89" }
+  ]
+},
+"240311702": {
+  name: "يزن نازك مثلا الأم راميا",
+  university: "جامعة حمص",
+  results: [
+    { subject: "الإحصاء", grade: "77" },
+    { subject: "اللغة الإنجليزية 2", grade: "82" },
+    { subject: "الفيزيولوجيا", grade: "74" },
+    { subject: "التشريح العام", grade: "80" },
+    { subject: "الوراثة الطبية", grade: "79" }
+  ]
+    }
+  };
+
+  function showResult() {
+    const examNo = document.getElementById("examNumber").value.trim();
+    const resultDiv = document.getElementById("result");
+
+    if (students[examNo]) {
+      const student = students[examNo];
+      let output = `
+        <table>
+          <tr>
+            <th>الاسم</th>
+            <th>الجامعة</th>
+            <th>المادة</th>
+            <th>الدرجة</th>
+          </tr>
+      `;
+      student.results.forEach(r => {
+        output += `
+          <tr>
+            <td>${student.name}</td>
+            <td>${student.university}</td>
+            <td>${r.subject}</td>
+            <td>${r.grade}</td>
+          </tr>
+        `;
+      });
+      output += "</table>";
+      resultDiv.innerHTML = output;
+    } else {
+      resultDiv.innerHTML = "<p style='color:red'>لا توجد نتيجة لهذا الرقم الامتحاني</p>";
+    }
+  }
+</script>
+
+</body>
+</html>
